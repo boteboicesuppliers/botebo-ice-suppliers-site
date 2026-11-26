@@ -1,16 +1,17 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { AboutUs } from './pages/about-us/about-us';
-import { ContactUs } from './pages/contact-us/contact-us';
+import { Products } from './pages/products/products';
 import { Faqs } from './pages/faqs/faqs';
-// Import your Products component here when ready:
-// import { Products } from './pages/products/products';
+import { ContactUs } from './pages/contact-us/contact-us';
+import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'about-us', component: AboutUs },
-  { path: 'contact-us', component: ContactUs },
+  { path: 'products', component: Products },
   { path: 'faqs', component: Faqs },
-  // { path: 'products', component: Products },
-  { path: '**', redirectTo: '' }
+  { path: 'contact-us', component: ContactUs },
+  { path: 'privacy-policy', component: PrivacyPolicy },
+  { path: '**', redirectTo: '' },
 ];

@@ -1,1 +1,44 @@
-<p>contact-us works!</p>
+<div class="contact-page-header bg-white w-100 py-4 py-lg-5">
+  <div class="container contact-container">
+    <h1 class="contact-page-title mb-2">Contact Us</h1>
+    <p class="contact-page-lead mb-0">
+      Tell us what you need and we'll get back to you with a quote and delivery options.
+    </p>
+
+    <app-contact-info />
+  </div>
+</div>
+
+<section class="contact">
+  <!-- fixed image, clipped to this section: looks "pasted behind the page" -->
+  <div
+    class="contact-bg"
+    style="background-image: url('/ice-cubes-sphere-splashing-water.jpg')"
+    aria-hidden="true"
+  ></div>
+  <div class="contact-overlay" aria-hidden="true"></div>
+
+  <div class="container contact-container position-relative">
+    <div class="contact-form-wrap mx-auto">
+      <app-contact-form />
+    </div>
+  </div>
+</section>
+
+<div class="contact-map-strip bg-white w-100 py-4 py-lg-5">
+  <div class="container contact-container">
+    <div class="contact-map-frame w-100">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7129.200175995328!2d27.822700097433557!3d-26.69326972169211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e945a1c2c226349%3A0xd04e3e60320cbf7f!2sVanderbijlpark%20C.%20W.%202%2C%20Vanderbijlpark%2C%201900!5e0!3m2!1sen!2sza!4v1795714408166!5m2!1sen!2sza"
+        width="600"
+        height="450"
+        style="border: 0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Botebo Ice Suppliers Location Map"
+        class="w-100 h-100 d-block"
+      ></iframe>
+    </div>
+  </div>
+</div>

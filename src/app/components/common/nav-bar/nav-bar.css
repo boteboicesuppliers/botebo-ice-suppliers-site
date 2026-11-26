@@ -6,7 +6,7 @@
   --grad-purple: #b57bee;
   --grad-aqua: #6af0e0;
   --grad-blue: #2fa8f5;
-  --nav-bg: #f2f2f2;
+  --nav-bg: #ffffff;
   --nav-text: #141526;
   --nav-muted: #3d3f55;
 }
@@ -14,7 +14,7 @@
 /* Bar + gradient line along the bottom edge */
 .app-navbar {
   position: relative; /* anchors the gradient line and the mobile menu */
-  height: 72px;
+  height: 86px;
   background: var(--nav-bg);
   font-weight: 400;
 }
@@ -34,11 +34,12 @@
   );
 }
 
-/* Logo image styling (larger size) */
+/* Logo image styling with breathing room above the bottom gradient line */
 .navbar-logo {
   height: 62px;
   width: auto;
   object-fit: contain;
+  margin-bottom: 6px;
 }
 
 .app-navbar .btn {
@@ -74,11 +75,13 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.nav-link-custom:hover {
+.nav-link-custom:hover,
+.nav-link-custom.active {
   color: var(--nav-text);
 }
 
-.nav-link-custom:hover::after {
+.nav-link-custom:hover::after,
+.nav-link-custom.active::after {
   transform: scaleX(1);
   transform-origin: bottom left;
 }
