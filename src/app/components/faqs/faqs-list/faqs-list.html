@@ -1,0 +1,55 @@
+<section class="faqs-section py-4 py-lg-5">
+  <div class="container faqs-container">
+    <div class="faqs-header anim anim-in p-4 p-sm-5 mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
+        <div>
+          <p class="faqs-kicker mb-2">Delivery, Orders & Supply</p>
+          <h2 class="faqs-heading mb-2">Frequently Asked Questions</h2>
+          <p class="faqs-lead mb-0">
+            Find answers about deliveries, bulk and wholesale supply, bag sizes, collections, and ordering.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="faq-action-btn" (click)="expandAll()">
+            Expand All
+          </button>
+          <button type="button" class="faq-action-btn" (click)="collapseAll()">
+            Collapse All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+      @for (faq of faqs; track faq.id) {
+        <article class="faq-card anim anim-in" [class.is-open]="isOpen(faq.id)">
+          <button
+            type="button"
+            class="faq-trigger w-100 p-4 d-flex align-items-center justify-content-between gap-3 text-start"
+            [attr.aria-expanded]="isOpen(faq.id)"
+            [attr.aria-controls]="faq.id + '-panel'"
+            (click)="toggleItem(faq.id)"
+          >
+            <span class="faq-question">{{ faq.question }}</span>
+            <span class="faq-icon flex-shrink-0" aria-hidden="true">
+              <i class="bi" [class.bi-dash-lg]="isOpen(faq.id)" [class.bi-plus-lg]="!isOpen(faq.id)"></i>
+            </span>
+          </button>
+
+          <div
+            [id]="faq.id + '-panel'"
+            class="faq-collapse"
+            [class.is-open]="isOpen(faq.id)"
+          >
+            <div class="faq-collapse-inner">
+              <div class="faq-panel px-4 pb-4">
+                <p class="faq-answer mb-0">{{ faq.answer }}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ProductList } from '../../components/products/product-list/product-list';
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [ProductList],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })

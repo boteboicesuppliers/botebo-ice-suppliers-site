@@ -1,0 +1,265 @@
+<section class="order-section py-4 py-lg-5">
+  <div class="container order-container">
+    <div class="order-card">
+      <div class="order-card-accent"></div>
+
+      <div class="p-4 p-sm-5">
+        <div class="order-header pb-4 mb-4">
+          <p class="order-kicker mb-1">Direct Order</p>
+          <h2 class="order-heading mb-2">Order Ice</h2>
+          <p class="order-lead mb-0">
+            Select your ice type and set individual quantities. Clicking <strong>Order</strong> opens WhatsApp with your order ready to send.
+          </p>
+        </div>
+
+        <form (submit)="$event.preventDefault(); placeOrder()" novalidate>
+          <!-- Ice Type Selection -->
+          <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="field-label">Ice Type</span>
+              <span class="field-hint">Select one or both</span>
+            </div>
+
+            <div class="d-flex flex-column gap-2">
+              <label
+                class="option-row d-flex align-items-center justify-content-between gap-3 px-3 py-3"
+                [class.is-selected]="iceBlockSelected()"
+              >
+                <span class="d-flex align-items-center gap-3">
+                  <input
+                    type="checkbox"
+                    class="option-checkbox"
+                    [checked]="iceBlockSelected()"
+                    (change)="toggleIceBlock($any($event.target).checked)"
+                  />
+                  <span>
+                    <span class="d-block option-title">Ice Block</span>
+                    <span class="d-block option-sub">13kg dense block • R25 standard / R23 for 5 packs</span>
+                  </span>
+                </span>
+                <span class="option-tag">13kg</span>
+              </label>
+
+              <label
+                class="option-row d-flex align-items-center justify-content-between gap-3 px-3 py-3"
+                [class.is-selected]="iceCubesSelected()"
+              >
+                <span class="d-flex align-items-center gap-3">
+                  <input
+                    type="checkbox"
+                    class="option-checkbox"
+                    [checked]="iceCubesSelected()"
+                    (change)="toggleIceCubes($any($event.target).checked)"
+                  />
+                  <span>
+                    <span class="d-block option-title">Ice Cubes</span>
+                    <span class="d-block option-sub">3kg bag • R15 end user / R13 bulk from 10 packs</span>
+                  </span>
+                </span>
+                <span class="option-tag">3kg</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Individual Quantities per Selected Ice Type -->
+          @if (iceBlockSelected() || iceCubesSelected()) {
+            <div class="mb-4">
+              <span class="field-label d-block mb-2">Quantity</span>
+
+              <div class="d-flex flex-column gap-2">
+                @if (iceBlockSelected()) {
+                  <div class="qty-row d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+                    <div>
+                      <span class="d-block qty-item-title">Ice Block Quantity</span>
+                      <span class="d-block qty-item-sub">13kg blocks</span>
+                    </div>
+
+                    <div class="stepper d-inline-flex align-items-center">
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        aria-label="Decrease Ice Block quantity"
+                        [disabled]="iceBlockQuantity() <= 1"
+                        (click)="decrementBlockQty()"
+                      >
+                        <i class="bi bi-dash"></i>
+                      </button>
+                      <input
+                        id="ice-block-qty-input"
+                        type="number"
+                        min="1"
+                        class="stepper-input text-center"
+                        [value]="iceBlockQuantity()"
+                        (input)="onBlockQtyInput($any($event.target).value)"
+                      />
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        aria-label="Increase Ice Block quantity"
+                        (click)="incrementBlockQty()"
+                      >
+                        <i class="bi bi-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                }
+
+                @if (iceCubesSelected()) {
+                  <div class="qty-row d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+                    <div>
+                      <span class="d-block qty-item-title">Ice Cubes Quantity</span>
+                      <span class="d-block qty-item-sub">3kg bags</span>
+                    </div>
+
+                    <div class="stepper d-inline-flex align-items-center">
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        aria-label="Decrease Ice Cubes quantity"
+                        [disabled]="iceCubesQuantity() <= 1"
+                        (click)="decrementCubesQty()"
+                      >
+                        <i class="bi bi-dash"></i>
+                      </button>
+                      <input
+                        id="ice-cubes-qty-input"
+                        type="number"
+                        min="1"
+                        class="stepper-input text-center"
+                        [value]="iceCubesQuantity()"
+                        (input)="onCubesQtyInput($any($event.target).value)"
+                      />
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        aria-label="Increase Ice Cubes quantity"
+                        (click)="incrementCubesQty()"
+                      >
+                        <i class="bi bi-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Delivery to Address Toggle & Conditional Address Form -->
+          <div class="mb-4">
+            <label
+              class="option-row d-flex align-items-center justify-content-between gap-3 px-3 py-3"
+              [class.is-selected]="deliveryToAddress()"
+            >
+              <span class="d-flex align-items-center gap-3">
+                <input
+                  type="checkbox"
+                  class="option-checkbox"
+                  [checked]="deliveryToAddress()"
+                  (change)="toggleDelivery($any($event.target).checked)"
+                />
+                <span>
+                  <span class="d-block option-title">Delivery to your address</span>
+                  <span class="d-block option-sub">Tick to include your delivery address in the WhatsApp order</span>
+                </span>
+              </span>
+              <i class="bi bi-truck delivery-icon" aria-hidden="true"></i>
+            </label>
+
+            @if (deliveryToAddress()) {
+              <div class="address-panel p-3 p-sm-4 mt-2">
+                <div class="address-panel-title mb-3">Delivery Address Details</div>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="delivery-street" class="form-label address-label mb-1">
+                      Street Address *
+                    </label>
+                    <input
+                      id="delivery-street"
+                      type="text"
+                      class="form-control address-input"
+                      placeholder="e.g. 12 Main Street"
+                      [value]="streetAddress()"
+                      (input)="streetAddress.set($any($event.target).value)"
+                    />
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label for="delivery-suburb" class="form-label address-label mb-1">
+                      Suburb / Complex
+                    </label>
+                    <input
+                      id="delivery-suburb"
+                      type="text"
+                      class="form-control address-input"
+                      placeholder="e.g. CW2 / SE1"
+                      [value]="suburbOrArea()"
+                      (input)="suburbOrArea.set($any($event.target).value)"
+                    />
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <label for="delivery-city" class="form-label address-label mb-1">
+                      City / Town *
+                    </label>
+                    <input
+                      id="delivery-city"
+                      type="text"
+                      class="form-control address-input"
+                      placeholder="e.g. Vanderbijlpark"
+                      [value]="cityOrTown()"
+                      (input)="cityOrTown.set($any($event.target).value)"
+                    />
+                  </div>
+
+                  <div class="col-12">
+                    <label for="delivery-notes" class="form-label address-label mb-1">
+                      Delivery Notes (Optional)
+                    </label>
+                    <input
+                      id="delivery-notes"
+                      type="text"
+                      class="form-control address-input"
+                      placeholder="Gate code, landmark, or preferred time"
+                      [value]="deliveryNotes()"
+                      (input)="deliveryNotes.set($any($event.target).value)"
+                    />
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Live Selection Summary -->
+          <div class="summary-box px-3 py-2 mb-4">
+            <div class="summary-label">Order Preview</div>
+            <div class="summary-value">{{ selectedItemsSummary() }}</div>
+            @if (deliveryToAddress() && formattedAddress()) {
+              <div class="summary-address mt-1">
+                <i class="bi bi-geo-alt me-1"></i>{{ formattedAddress() }}
+              </div>
+            }
+          </div>
+
+          @if (errorMessage()) {
+            <div class="order-error px-3 py-2 mb-4" role="alert">
+              {{ errorMessage() }}
+            </div>
+          }
+
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-2">
+            <span class="whatsapp-meta">
+              <i class="bi bi-whatsapp me-1"></i>
+              Sends to +27-68-225-8316
+            </span>
+
+            <button type="submit" class="order-btn d-inline-flex align-items-center justify-content-center gap-2">
+              <span>Order</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
